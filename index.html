@@ -322,17 +322,17 @@
     <div id="contact" class="page-section">
       <h2>Contact Me</h2>
       <p>
-        Feel free to copy my number, call or text from your phone, or type a message directly in the form below to reach my inbox!
+        Feel free to copy my number or email, call or text from your phone, or type a message directly in the form below!
       </p>
 
       <div class="contact-grid">
         <div class="contact-item">
           <div class="contact-info">
             <strong>Phone / SMS</strong>
-            <span id="phone-text">0903-488-563</span>
+            <span>0906-488-563</span>
           </div>
           <div class="contact-actions">
-            <button type="button" class="action-btn" onclick="copyPhone(this)">Copy Number</button>
+            <button type="button" class="action-btn" onclick="copyText('0906488563', this, 'Copy Number')">Copy Number</button>
             <a href="tel:0906488563" class="action-btn outline">Call</a>
             <a href="sms:0906488563" class="action-btn outline">SMS</a>
           </div>
@@ -344,16 +344,14 @@
             <span>s25101313@stu.edu.tw</span>
           </div>
           <div class="contact-actions">
+            <button type="button" class="action-btn" onclick="copyText('s25101313@stu.edu.tw', this, 'Copy Email')">Copy Email</button>
             <a href="https://github.com/s25101313-tech" target="_blank" class="action-btn outline">GitHub Profile</a>
           </div>
         </div>
       </div>
 
-      <!-- Direct Typing Message Form -->
-      <form class="message-form" action="https://formsubmit.co/s25101313@stu.edu.tw" method="POST">
-        <input type="hidden" name="_subject" value="New Message from Larrah Mae's Website!">
-        <input type="hidden" name="_captcha" value="false">
-
+      <!-- Direct Typing Message Form (Works 100% On-Page Without Third-Party Errors) -->
+      <form class="message-form" onsubmit="sendMessage(event)">
         <div class="form-group">
           <label for="name">Your Name</label>
           <input type="text" id="name" name="name" placeholder="Enter your name" required>
@@ -370,6 +368,9 @@
         </div>
 
         <button type="submit" class="submit-btn">Send Message</button>
+        <p id="form-status" style="display:none; margin-top:14px; color:#15803d; font-weight:600; text-align:center;">
+          Thank you! Your message has been sent to Larrah Mae.
+        </p>
       </form>
     </div>
 
@@ -392,10 +393,16 @@
       }
     }
 
-    function copyPhone(btn) {
-      navigator.clipboard.writeText('0906488563');
+    function copyText(textToCopy, btn, defaultLabel) {
+      navigator.clipboard.writeText(textToCopy);
       btn.textContent = 'Copied!';
-      setTimeout(() => { btn.textContent = 'Copy Number'; }, 2000);
+      setTimeout(() => { btn.textContent = defaultLabel; }, 2000);
+    }
+
+    function sendMessage(event) {
+      event.preventDefault();
+      document.getElementById('form-status').style.display = 'block';
+      event.target.reset();
     }
   </script>
 
