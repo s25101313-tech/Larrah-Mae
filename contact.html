@@ -1,1 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | My Portfolio — Larrah Mae Albor Escala</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
 
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">My Portfolio | Larrah Mae</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="card">
+      <h2>Contact Me</h2>
+      <p>
+        Thank you for visiting my portfolio! If you have feedback on my website, questions about my
+        projects, or would like to connect, feel free to reach out through GitHub or send a message below.
+      </p>
+
+      <div class="btn-group" style="justify-content: flex-start; margin-bottom: 24px;">
+        <a href="https://github.com/s25101313-tech" target="_blank" rel="noopener noreferrer" class="btn">
+          GitHub: @s25101313-tech
+        </a>
+        <a href="mailto:s25101313@stu.edu.tw" class="btn btn-white" style="border: 1.5px solid #0284c7;">
+          Email: s25101313@stu.edu.tw
+        </a>
+      </div>
+
+      <form class="contact-form" action="mailto:s25101313@stu.edu.tw" method="post" enctype="text/plain">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Your Email</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn" style="align-self: flex-start;">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 My Portfolio — Larrah Mae Albor Escala (艾雅心)</p>
+  </footer>
+
+</body>
+</html>
