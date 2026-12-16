@@ -350,12 +350,28 @@
         </div>
       </div>
 
-      <!-- Direct Typing Message Form (Works 100% On-Page Without Third-Party Errors) -->
-      <form class="message-form" onsubmit="sendMessage(event)">
+      <!-- Direct Typing Message Form (Sends Real Emails via Web3Forms) -->
+      <form class="message-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+        <input type="hidden" name="subject" value="New Message from Larrah Mae's Website!">
+
         <div class="form-group">
           <label for="name">Your Name</label>
           <input type="text" id="name" name="name" placeholder="Enter your name" required>
         </div>
+
+        <div class="form-group">
+          <label for="email">Your Email</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Type your message here..." required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
 
         <div class="form-group">
           <label for="email">Your Email</label>
