@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Larrah Mae | Personal Website</title>
+  <title>Larrah Mae Escala (艾雅心) | Personal Website</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -100,20 +100,26 @@
       letter-spacing: 0.3px;
     }
     h1 {
-      font-size: 2.3rem;
-      margin: 0 0 0.5rem 0;
+      font-size: 2.25rem;
+      margin: 0 0 0.4rem 0;
       color: #1d4ed8;
+    }
+    .chinese-name {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #2563eb;
+      margin-bottom: 0.6rem;
     }
     .subtitle {
       color: #475569;
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       font-weight: 500;
       margin-bottom: 1rem;
     }
     .home-intro {
       color: #475569;
       font-size: 1rem;
-      max-width: 580px;
+      max-width: 590px;
       margin: 0 auto 1.8rem auto;
     }
     .cta-group {
@@ -193,7 +199,7 @@
       margin-bottom: 1rem;
     }
     .section-spacer {
-      margin-top: 2rem;
+      margin-top: 2.2rem;
     }
     p {
       color: #334155;
@@ -205,9 +211,103 @@
       color: #334155;
     }
     li {
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.85rem;
+      line-height: 1.65;
     }
-    /* Contact Items & Buttons */
+    code {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    /* About Me: Quick Facts Grid */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 1.2rem 0 1.8rem 0;
+    }
+    .fact-card {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .fact-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #2563eb;
+      margin-bottom: 4px;
+    }
+    .fact-value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    /* About Me: Hobbies & Interests Pills */
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 1rem;
+    }
+    .tag-pill {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    /* About Me: Work & Experience Box */
+    .exp-box {
+      background-color: #f8fafc;
+      border-left: 4px solid #1d4ed8;
+      border-top: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .exp-title {
+      font-weight: 700;
+      color: #1e293b;
+      font-size: 1.05rem;
+    }
+    .exp-date {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #2563eb;
+      background-color: #dbeafe;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .exp-company {
+      font-size: 0.94rem;
+      color: #64748b;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .exp-box p {
+      margin: 0;
+      font-size: 0.96rem;
+      color: #334155;
+    }
+    /* Contact Items & Buttons (Unchanged) */
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -292,7 +392,7 @@
 
   <!-- Navigation Bar -->
   <nav>
-    <a class="nav-brand" onclick="showPage('home', document.getElementById('btn-home'))">Larrah Mae</a>
+    <a class="nav-brand" onclick="showPage('home', document.getElementById('btn-home'))">Larrah Mae &bull; 艾雅心</a>
     <div class="nav-links">
       <button type="button" id="btn-home" class="nav-btn active" onclick="showPage('home', this)">Home</button>
       <button type="button" id="btn-about" class="nav-btn" onclick="showPage('about', this)">About</button>
@@ -305,12 +405,13 @@
     <div id="home" class="page-section active">
       <div class="home-content">
         <!-- Uncomment the line below once you upload profile.jpg to GitHub -->
-        <!-- <img src="profile.jpg" alt="Larrah Mae" class="profile-pic"> -->
-        <div><span class="role-badge">Information Management Student</span></div>
+        <!-- <img src="profile.jpg" alt="Larrah Mae Escala" class="profile-pic"> -->
+        <div><span class="role-badge">Information Management Student &bull; WUS Printed Circuit</span></div>
         <h1>Hello, I'm Larrah Mae</h1>
+        <div class="chinese-name">艾雅心 (Ài Yǎxīn)</div>
         <p class="subtitle">Who I Am &amp; What I've Learned: A Personal Website Built on GitHub Pages</p>
         <p class="home-intro">
-          Welcome to my personal portfolio! I'm a 20-year-old student passionate about technology, data organization, and web development. Explore this site to learn about my journey in Information Management, the practical web skills I've gained in class, and how we can connect.
+          Originally from the Philippines and now building my future in Taiwan, I am a 20-year-old Information Management student working at WUS Printed Circuit. Explore my portfolio to learn about my journey abroad, my work and studies, and the web development skills I've gained in class.
         </p>
 
         <div class="cta-group">
@@ -321,16 +422,16 @@
         <!-- 3 Highlight Cards -->
         <div class="highlights-grid">
           <div class="highlight-box" onclick="showPage('about', document.getElementById('btn-about'))">
-            <h3>Who I Am</h3>
-            <p>20-year-old Information Management student focused on digital tools, data organization, and continuous growth.</p>
+            <h3>My Journey</h3>
+            <p>Moved from the Philippines to Taiwan at 18, growing into a resilient and self-reliant student abroad.</p>
           </div>
           <div class="highlight-box" onclick="showPage('about', document.getElementById('btn-about'))">
-            <h3>What I've Learned</h3>
-            <p>Hands-on skills in HTML structure, responsive CSS styling, and publishing live websites with GitHub Pages.</p>
+            <h3>Work &amp; Studies</h3>
+            <p>Working at WUS Printed Circuit while pursuing my degree in Information Management.</p>
           </div>
-          <div class="highlight-box" onclick="showPage('contact', document.getElementById('btn-contact'))">
-            <h3>Let's Connect</h3>
-            <p>Reach out anytime via LINE, Messenger, email, or phone for class collaboration and tech projects.</p>
+          <div class="highlight-box" onclick="showPage('about', document.getElementById('btn-about'))">
+            <h3>Outside Class</h3>
+            <p>Staying energized and creative through cooking, regular exercise, and dancing.</p>
           </div>
         </div>
       </div>
@@ -340,21 +441,83 @@
     <div id="about" class="page-section">
       <h2>About Me</h2>
       <p>
-        Hello! My name is Larrah Mae Escala, and I am a 20-year-old student currently pursuing a degree in Information Management. Outside of my studies, I enjoy exploring new digital tools, organizing data, and spending quality time with friends and family. My primary goal is to excel academically so I can build a successful career in the tech and business sectors and achieve long-term financial stability.
+        Hello! My name is <strong>Larrah Mae Albor Escala</strong>, and my Chinese name is <strong>艾雅心 (Ài Yǎxīn)</strong>. Originally from the Philippines, I moved to Taiwan at 18 years old to pursue new opportunities. Now at 20, living and building a future abroad has shaped me into a resilient, self-reliant individual who is constantly eager to learn and grow.
       </p>
 
-      <h2 class="section-spacer">What I Learned in This Subject</h2>
+      <!-- Quick Facts Grid -->
+      <div class="facts-grid">
+        <div class="fact-card">
+          <span class="fact-label">Chinese Name</span>
+          <span class="fact-value">艾雅心 (Ài Yǎxīn)</span>
+        </div>
+        <div class="fact-card">
+          <span class="fact-label">Hometown &amp; Base</span>
+          <span class="fact-value">Philippines &rarr; Taiwan</span>
+        </div>
+        <div class="fact-card">
+          <span class="fact-label">Degree</span>
+          <span class="fact-value">Information Management</span>
+        </div>
+        <div class="fact-card">
+          <span class="fact-label">Core Strengths</span>
+          <span class="fact-value">Time Management &amp; Grit</span>
+        </div>
+      </div>
+
+      <!-- Work & Studies Experience -->
+      <h2 class="section-spacer">Work &amp; Academic Journey</h2>
+      <div class="exp-box">
+        <div class="exp-header">
+          <span class="exp-title">Working Student &mdash; Information Management</span>
+          <span class="exp-date">Present</span>
+        </div>
+        <div class="exp-company">WUS Printed Circuit &bull; Taiwan</div>
+        <p>
+          At present, I work at WUS Printed Circuit while completing my degree in Information Management, where I am developing strong technical and analytical foundations for my future career. Balancing professional responsibilities with university coursework requires strong time management and determination—qualities I bring into every project I take on.
+        </p>
+      </div>
+
+      <!-- Hobbies & Interests -->
+      <h2 class="section-spacer">Hobbies &amp; Lifestyle</h2>
+      <div class="tag-list">
+        <span class="tag-pill">Cooking</span>
+        <span class="tag-pill">Regular Exercise</span>
+        <span class="tag-pill">Dancing</span>
+        <span class="tag-pill">Continuous Learning</span>
+        <span class="tag-pill">Web Development</span>
+      </div>
       <p>
-        This class has been a rewarding hands-on experience that bridged the gap between theoretical concepts and practical web development. Starting with the basics of structuring content and gradually moving into layout and design, each activity helped me understand how different web elements work together. By applying what I learned in class and troubleshooting errors along the way, I gained the technical confidence and problem-solving skills needed to create digital projects independently—an essential asset as I pursue my degree in Information Management.
+        Outside of my career and studies, I stay energized and creative through cooking, regular exercise, and dancing.
+      </p>
+
+      <!-- Course Reflections & Key Takeaways -->
+      <h2 class="section-spacer">Course Reflections &amp; Key Takeaways (What I Learned)</h2>
+      <p>
+        This class has been a rewarding, hands-on experience that bridged the gap between theoretical concepts and practical web development. Starting with the basics of structuring raw content and gradually advancing into responsive layout design, visual styling, and live cloud deployment, each activity helped me see how different web technologies work together behind the scenes to create a complete, functional website.
+      </p>
+      <p>
+        More importantly, applying these lessons in real time—and troubleshooting syntax errors, broken file paths, or misaligned layouts along the way—taught me how to think like a developer. Instead of simply memorizing tags or properties, I learned how to break complex problems down into smaller, manageable parts. Through consistent practice, I gained the technical confidence, attention to detail, and patience needed to build, refine, and maintain digital projects independently. These practical foundations are invaluable as I continue pursuing my degree in Information Management, where understanding how digital systems are built and presented is essential.
       </p>
       <ul>
-        <li><strong>HTML Structure:</strong> Learned how to organize headings, paragraphs, images, and sections effectively on a webpage.</li>
-        <li><strong>CSS Styling:</strong> Learned how to use colors, fonts, spacing, and card layouts to make a site clean and mobile-friendly.</li>
-        <li><strong>GitHub &amp; Web Hosting:</strong> Learned how to create a repository, commit code updates, and publish a live site using GitHub Pages.</li>
+        <li>
+          <strong>Semantic HTML Structure &amp; Accessibility:</strong> Learned how to build the structural backbone of a webpage using clean, semantic tags (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code>) rather than relying solely on generic containers. This helped me organize headings, paragraphs, profile images, and contact links in a logical hierarchy that improves readability for users, search engines, and assistive technologies.
+        </li>
+        <li>
+          <strong>Responsive CSS Styling &amp; Modern Layouts:</strong> Learned how to transform plain HTML into a polished, user-friendly interface using custom color palettes (such as my Ocean Blue theme), readable typography, and the CSS Box Model (margins, padding, and borders). I also practiced arranging content into structured card layouts using modern CSS alignment techniques (like Flexbox) and media queries so the website adapts seamlessly across desktop monitors, tablets, and mobile phones.
+        </li>
+        <li>
+          <strong>Project Organization &amp; File Management:</strong> Gained a clear understanding of how web projects are structured locally—separating HTML content, CSS stylesheets, and image assets into organized folders and writing accurate relative file paths so every visual element loads properly.
+        </li>
+        <li>
+          <strong>Version Control &amp; Web Hosting with GitHub:</strong> Learned the real-world developer workflow of managing and publishing code—creating a GitHub repository, tracking incremental updates through clear commit messages, and configuring GitHub Pages to turn local project files into a live, publicly accessible website.
+        </li>
+        <li>
+          <strong>Debugging, Testing &amp; Iterative Problem-Solving:</strong> Developed the habit of using browser developer tools to inspect elements, diagnose missing closing tags or conflicting CSS rules, and test visual changes step by step until every card, image, and link functioned smoothly.
+        </li>
       </ul>
     </div>
 
-    <!-- 3. CONTACT TAB -->
+    <!-- 3. CONTACT TAB (KEPT AS IS) -->
     <div id="contact" class="page-section">
       <h2>Contact Me</h2>
       <p>
@@ -412,7 +575,7 @@
     </div>
 
     <footer>
-      Built by Larrah Mae &bull; Hosted on GitHub Pages
+      Built by Larrah Mae Escala (艾雅心) &bull; Hosted on GitHub Pages
     </footer>
   </div>
 
