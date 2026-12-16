@@ -294,9 +294,9 @@
   <nav>
     <a class="nav-brand" onclick="showPage('home', document.getElementById('btn-home'))">Larrah Mae</a>
     <div class="nav-links">
-      <button id="btn-home" class="nav-btn active" onclick="showPage('home', this)">Home</button>
-      <button id="btn-about" class="nav-btn" onclick="showPage('about', this)">About</button>
-      <button id="btn-contact" class="nav-btn" onclick="showPage('contact', this)">Contact</button>
+      <button type="button" id="btn-home" class="nav-btn active" onclick="showPage('home', this)">Home</button>
+      <button type="button" id="btn-about" class="nav-btn" onclick="showPage('about', this)">About</button>
+      <button type="button" id="btn-contact" class="nav-btn" onclick="showPage('contact', this)">Contact</button>
     </div>
   </nav>
 
@@ -314,8 +314,8 @@
         </p>
 
         <div class="cta-group">
-          <button class="primary-btn" onclick="showPage('about', document.getElementById('btn-about'))">Read About Me</button>
-          <button class="secondary-btn" onclick="showPage('contact', document.getElementById('btn-contact'))">Get in Touch</button>
+          <button type="button" class="primary-btn" onclick="showPage('about', document.getElementById('btn-about'))">Read About Me</button>
+          <button type="button" class="secondary-btn" onclick="showPage('contact', document.getElementById('btn-contact'))">Get in Touch</button>
         </div>
 
         <!-- 3 Highlight Cards -->
@@ -340,4 +340,109 @@
     <div id="about" class="page-section">
       <h2>About Me</h2>
       <p>
-        Hello! My name is Larrah Mae Escala, and I am a 20-year-old
+        Hello! My name is Larrah Mae Escala, and I am a 20-year-old student currently pursuing a degree in Information Management. Outside of my studies, I enjoy exploring new digital tools, organizing data, and spending quality time with friends and family. My primary goal is to excel academically so I can build a successful career in the tech and business sectors and achieve long-term financial stability.
+      </p>
+
+      <h2 class="section-spacer">What I Learned in This Subject</h2>
+      <p>
+        This class has been a rewarding hands-on experience that bridged the gap between theoretical concepts and practical web development. Starting with the basics of structuring content and gradually moving into layout and design, each activity helped me understand how different web elements work together. By applying what I learned in class and troubleshooting errors along the way, I gained the technical confidence and problem-solving skills needed to create digital projects independently—an essential asset as I pursue my degree in Information Management.
+      </p>
+      <ul>
+        <li><strong>HTML Structure:</strong> Learned how to organize headings, paragraphs, images, and sections effectively on a webpage.</li>
+        <li><strong>CSS Styling:</strong> Learned how to use colors, fonts, spacing, and card layouts to make a site clean and mobile-friendly.</li>
+        <li><strong>GitHub &amp; Web Hosting:</strong> Learned how to create a repository, commit code updates, and publish a live site using GitHub Pages.</li>
+      </ul>
+    </div>
+
+    <!-- 3. CONTACT TAB -->
+    <div id="contact" class="page-section">
+      <h2>Contact Me</h2>
+      <p>
+        Feel free to message me directly on LINE or Messenger, copy my phone number or student email, or connect on GitHub!
+      </p>
+
+      <div class="contact-grid">
+        <!-- Direct Messaging Apps -->
+        <div class="contact-item">
+          <div class="contact-info">
+            <strong>Direct Chat</strong>
+            <span>LINE ID: padayon14 &bull; Messenger: @larrahescala</span>
+          </div>
+          <div class="contact-actions">
+            <a href="https://line.me/ti/p/~padayon14" target="_blank" rel="noopener" class="action-btn line-btn">LINE</a>
+            <a href="https://m.me/larrahescala" target="_blank" rel="noopener" class="action-btn messenger-btn">Messenger</a>
+          </div>
+        </div>
+
+        <!-- Phone / SMS -->
+        <div class="contact-item">
+          <div class="contact-info">
+            <strong>Phone / SMS</strong>
+            <span>0906-488-563</span>
+          </div>
+          <div class="contact-actions">
+            <button type="button" class="action-btn" onclick="copyText('0906488563', this, 'Copy Number')">Copy Number</button>
+            <a href="tel:0906488563" class="action-btn outline">Call</a>
+            <a href="sms:0906488563" class="action-btn outline">SMS</a>
+          </div>
+        </div>
+
+        <!-- Student Email -->
+        <div class="contact-item">
+          <div class="contact-info">
+            <strong>Student Email</strong>
+            <span>s25101313@stu.edu.tw</span>
+          </div>
+          <div class="contact-actions">
+            <button type="button" class="action-btn" onclick="copyText('s25101313@stu.edu.tw', this, 'Copy Email')">Copy Email</button>
+          </div>
+        </div>
+
+        <!-- GitHub Profile -->
+        <div class="contact-item">
+          <div class="contact-info">
+            <strong>GitHub</strong>
+            <span>github.com/s25101313-tech</span>
+          </div>
+          <div class="contact-actions">
+            <a href="https://github.com/s25101313-tech" target="_blank" rel="noopener" class="action-btn outline">View Profile</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Built by Larrah Mae &bull; Hosted on GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    function showPage(sectionId, activeBtn) {
+      var sections = document.querySelectorAll('.page-section');
+      for (var i = 0; i < sections.length; i++) {
+        sections[i].classList.remove('active');
+      }
+      var buttons = document.querySelectorAll('.nav-btn');
+      for (var j = 0; j < buttons.length; j++) {
+        buttons[j].classList.remove('active');
+      }
+      var target = document.getElementById(sectionId);
+      if (target) {
+        target.classList.add('active');
+      }
+      if (activeBtn) {
+        activeBtn.classList.add('active');
+      }
+    }
+
+    function copyText(textToCopy, btn, defaultLabel) {
+      navigator.clipboard.writeText(textToCopy);
+      btn.textContent = 'Copied!';
+      setTimeout(function() {
+        btn.textContent = defaultLabel;
+      }, 2000);
+    }
+  </script>
+
+</body>
+</html>
